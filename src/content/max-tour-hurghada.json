@@ -1,0 +1,99 @@
+{
+  "_note": "Single reference copy from the live site. After editing this JSON, mirror changes into src/index.html (or ask to sync). Not loaded automatically by the template.",
+  "source": "https://maxtourhurghada.com/ (sync for static template)",
+  "brand": "hurghada snorkeling",
+  "hero": {
+    "kicker": "hurghada snorkeling – Your Red Sea Adventure Awaits!",
+    "title": "Discover Hurghada's Hidden Gems",
+    "subtitle": "Experience unforgettable snorkeling, dolphin swims, island trips, and tailor-made adventures. Explore crystal-clear waters, vibrant reefs, and fun, safe, personalized trips.",
+    "form_location_label": "Trip / destination",
+    "form_tour_type_label": "Experience type"
+  },
+  "about": {
+    "sub_title": "Welcome to hurghada snorkeling",
+    "heading": "Experience Hurghada Like Never Before",
+    "lead": "We're two friends living in the beautiful city of Hurghada, passionate about sharing the magic of the Red Sea with travelers from around the world. With years of experience as snorkel guides and extensive knowledge of Hurghada's best spots, we promise safe, reliable, and unforgettable experiences.",
+    "cards": [
+      {
+        "title": "Tailor-made adventures",
+        "text": "Custom trips for every traveler — from relaxing boat days to thrilling water sports."
+      },
+      {
+        "title": "Reefs & marine life",
+        "text": "Explore vibrant coral reefs and swim with dolphins in carefully chosen, safe areas."
+      },
+      {
+        "title": "Local guides",
+        "text": "Fun, friendly, knowledgeable hosts who know Hurghada and the Red Sea inside out."
+      }
+    ]
+  },
+  "featured_spots": {
+    "sub_title": "Red Sea highlights",
+    "heading": "Discover Hurghada's Hidden Gems",
+    "intro": "Tailor-made trips, unforgettable memories, and fun-filled days on crystal-clear waters — with personalized adventures and local guides.",
+    "spots": [
+      { "label": "Top spot", "name": "Dolphin House" },
+      { "label": "Top spot", "name": "Orange Bay" },
+      { "label": "Top spot", "name": "Paradise Island" }
+    ]
+  },
+  "trip_section": {
+    "sub_title": "Our Popular Trips",
+    "heading": "Awesome trips with hurghada snorkeling"
+  },
+  "trips": [
+    {
+      "title": "Dolphin, Diving & Snorkeling Full Day Trip",
+      "location": "Hurghada, Red Sea",
+      "duration": "Full day",
+      "price_note": "From €40 / adult · €20 / child (seasonal offers)",
+      "price_main": "€40",
+      "price_was": "€60",
+      "badge": "Sale"
+    },
+    {
+      "title": "Magawish Island – Full Day Trip",
+      "location": "Hurghada, Red Sea",
+      "duration": "Full day",
+      "price_note": "From €35 / adult · €17 / child",
+      "price_main": "€35",
+      "price_was": "€50",
+      "badge": "Sale"
+    },
+    {
+      "title": "Private Glass Boat Trip",
+      "location": "Hurghada, Red Sea",
+      "duration": "Half or full day",
+      "price_note": "Custom pricing — message us for your group",
+      "price_main": "Ask",
+      "price_was": "",
+      "badge": "Private"
+    }
+  ],
+  "deals_slider": [
+    { "name": "Speedboat Trip", "price": "€50+" },
+    { "name": "Horse Riding Experience", "price": "€20+" },
+    { "name": "Parasailing Adventure", "price": "€25+" },
+    { "name": "Orange Bay Full Day", "price": "See trip page" },
+    { "name": "Glass Boat Trip", "price": "See trip page" },
+    { "name": "Dolphin & snorkeling", "price": "€40+" },
+    { "name": "Magawish Island", "price": "€35+" }
+  ],
+  "trip_dropdown_options": [
+    "Dolphin, Diving & Snorkeling (full day)",
+    "Magawish Island (full day)",
+    "Private Glass Boat Trip",
+    "Speedboat Trip",
+    "Orange Bay Full Day Trip",
+    "Glass Boat Trip",
+    "Horse Riding Experience",
+    "Parasailing Adventure"
+  ],
+  "experience_type_options": [
+    "Boat & snorkeling",
+    "Full day island trip",
+    "Private / speedboat",
+    "Desert & beach combo"
+  ]
+}

@@ -1,0 +1,72 @@
+/* ---------------------
+   [Master Stylesheet]
+   Template Name: Tourly - Tour & Travel Booking HTML Template
+   Version: 1.0.0
+   Author: Nano Theme
+--------------------- */
+
+/* ---------------------
+   [Table of Contents]
+
+   1. Global Elements
+      1.1 Responsive Breakpoint (rs)
+      1.2 Reboot (reboot)
+   2. UI Components
+      2.1 Miscellaneous (miscellaneous)
+      2.2 Preloader (preloader)
+      2.3 Jarallax (jarallax)
+   3. Sections
+      3.1 Header (header)
+      3.2 Hero (hero)
+      3.3 About (about)
+      3.4 Destination (destination)
+      3.5 Trip (trip)
+      3.6 Deals (deals)
+      3.7 Follow (follow)
+      3.8 Flight (flight)
+      3.9 Gallery (gallery)
+      3.10 Guider (guider)
+      3.11 Testimonial (testimonial)
+      3.12 Video (video)
+      3.13 Blog (blog)
+      3.14 Contact (contact)
+      3.15 Footer (footer)
+      3.16 CTA (cta)
+      3.17 Cookie (cookie)
+   4. Auxiliary Pages
+      4.1 FAQ (faq)
+      4.2 Breadcrumb (breadcrumb)
+--------------------- */
+
+@use 'rs';
+@use 'reboot';
+@use 'miscellaneous';
+@use 'preloader';
+@use 'jarallax';
+@use 'header';
+@use 'hero';
+@use 'about';
+@use 'destination';
+@use 'trip';
+@use 'deals';
+@use 'follow';
+@use 'flight';
+@use 'feature';
+@use 'gallery';
+@use 'guider';
+@use 'testimonial';
+@use 'video';
+@use 'blog';
+@use 'footer';
+@use 'cta';
+@use 'cookie';
+@use 'contact';
+@use 'faq';
+@use 'breadcrumb';
+@use 'timeline';
+@use 'price';
+@use 'login';
+@use 'shop';
+@use 'demo';
+
+@import url('https://fonts.googleapis.com/css2?family=Montez&family=Sora:wght@100..800&display=swap');

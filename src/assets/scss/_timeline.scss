@@ -1,0 +1,65 @@
+@use 'rs';
+
+.timeline-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 1.5rem;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 12px;
+        left: 28px;
+        z-index: -5;
+        width: 2px;
+        height: 100%;
+        border-left: 2px dashed var(--border);
+    }
+
+    .timeline-icon {
+        position: relative;
+        z-index: 1;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background-color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 20px;
+        margin-top: 0.5rem;
+        font-weight: 600;
+    }
+
+    .timeline-content {
+        padding-bottom: 30px;
+    }
+
+    &:last-child {
+        &::before {
+            display: none;
+        }
+    }
+
+    &.style-two {
+        &::before {
+            border-left: 2px dashed var(--primary);
+        }
+
+        .timeline-icon {
+            background-color: var(--white);
+            color: var(--primary);
+            font-weight: 600;
+        }
+    }
+}

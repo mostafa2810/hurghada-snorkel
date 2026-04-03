@@ -1,0 +1,46 @@
+@use 'rs';
+
+/* Login CSS */
+
+.login-content {
+    border-radius: 18px;
+    background: var(--secondary);
+    padding: 2rem;
+
+    @media #{rs.$bp-sm} {
+        padding: 3rem;
+    }
+}
+
+.login-form {
+    .form-control {
+        height: 60px;
+        font-size: 16px;
+        color: var(--text);
+        border: 1px solid rgba(118, 118, 118, 0.20);
+        background: var(--white);
+
+        &:focus {
+            box-shadow: none;
+            border-color: var(--primary);
+        }
+
+        &::placeholder {
+            color: var(--text);
+        }
+    }
+
+    a {
+        color: var(--text);
+        text-align: right;
+
+        &:hover,
+        &:focus {
+            color: var(--primary);
+        }
+    }
+}
+
+.login-register-link {
+    color: var(--primary);
+}

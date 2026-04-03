@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Tour redirect | hurghada snorkeling</title>
+   <link rel="shortcut icon" href="./assets/img/core-img/favicon.ico" type="image/x-icon">
+   <noscript>
+      <meta http-equiv="refresh" content="0;url=trip-dolphin-diving-snorkeling.html">
+   </noscript>
+   <script>
+      (function () {
+         var q = new URLSearchParams(window.location.search || '');
+         var t = (q.get('tour') || q.get('trip') || '').toLowerCase();
+         var map = {
+        'dolphin-diving-snorkeling': 'trip-dolphin-diving-snorkeling.html',
+        'magawish-island': 'trip-magawish-island.html',
+        'private-glass-boat': 'trip-private-glass-boat.html',
+        'speedboat': 'trip-speedboat.html',
+        'orange-bay': 'trip-orange-bay.html',
+        'glass-boat': 'trip-glass-boat.html',
+        'horse-riding': 'trip-horse-riding.html',
+        'parasailing': 'trip-parasailing.html'
+         };
+         var target = map[t] || 'trip-dolphin-diving-snorkeling.html';
+         window.location.replace(target);
+      })();
+   </script>
+</head>
+<body>
+   <p style="font-family:system-ui,sans-serif;padding:2rem;">Redirecting to your trip…
+      <a href="trip-dolphin-diving-snorkeling.html">Continue</a> ·
+      <a href="tour-list.html">All trips</a></p>
+</body>
+</html>

@@ -1,0 +1,95 @@
+@use 'rs';
+
+/* Breadcrumb CSS */
+
+.breadcrumb-section {
+   position: relative;
+   z-index: 1;
+
+   &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 2, 110, 0.80);
+      z-index: -10;
+   }
+
+   .breadcrumb-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 112px;
+
+      h1 {
+         color: var(--white);
+         text-align: center;
+         font-size: clamp(32px, 5vw, 80px);
+         line-height: 1.1;
+         margin-bottom: 2rem;
+      }
+
+      ul {
+         display: inline-flex;
+         justify-content: center;
+         align-items: center;
+         gap: 10px;
+         padding: 4px 12px;
+         border-radius: 100px;
+         border: 0.5px solid var(--white-300);
+         background: rgba(255, 255, 255, 0.10);
+
+         @media #{rs.$bp-md} {
+            padding: 6px 20px;
+         }
+
+         li {
+            color: var(--white);
+            font-size: 13px;
+
+            @media #{rs.$bp-sm} {
+               font-size: 14px;
+            }
+
+            @media #{rs.$bp-md} {
+               font-size: 16px;
+            }
+
+            a {
+               color: rgba(255, 255, 255, 0.8);
+               font-size: 13px;
+               position: relative;
+               z-index: 1;
+               padding-right: 20px;
+               transition: var(--transition);
+
+               @media #{rs.$bp-sm} {
+                  font-size: 14px;
+               }
+
+               @media #{rs.$bp-md} {
+                  font-size: 16px;
+               }
+
+               &:hover,
+               &:focus {
+                  color: var(--white);
+               }
+
+               &::after {
+                  content: '\ea61';
+                  position: absolute;
+                  right: -5px;
+                  top: 55%;
+                  transform: translateY(-50%);
+                  font-family: var(--font-tabler);
+                  font-size: 16px;
+               }
+            }
+         }
+      }
+   }
+}

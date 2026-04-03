@@ -1,0 +1,36 @@
+{
+  "name": "tourly",
+  "version": "0.0.1",
+  "description": "Tourly - Tour & Travel Booking HTML Template",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "generate-tours": "node scripts/generate-tour-pages.mjs",
+    "prebuild": "node scripts/generate-tour-pages.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "author": "NanoTheme",
+  "license": "",
+  "devDependencies": {
+    "autoprefixer": "^10.4.17",
+    "postcss": "^8.4.35",
+    "sass": "^1.89.2",
+    "vite": "^5.2.10"
+  },
+  "dependencies": {
+    "@tabler/icons-webfont": "^3.38.0",
+    "bootstrap": "^5.3.8",
+    "counterup2": "^2.0.2",
+    "flatpickr": "^4.6.13",
+    "gsap": "^3.14.2",
+    "imagesloaded": "^5.0.0",
+    "isotope-layout": "^3.0.6",
+    "jarallax": "^2.2.1",
+    "marquee3000": "^1.1.1",
+    "nice-select2": "^2.3.1",
+    "nouislider": "^15.8.1",
+    "swiper": "^11.2.10",
+    "venobox": "^2.1.8"
+  }
+}

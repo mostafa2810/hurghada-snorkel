@@ -1,0 +1,313 @@
+@use 'rs';
+
+/* Trip CSS */
+
+.trip-section {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+
+    .trolley-img {
+        position: absolute;
+        top: 50%;
+        left: 2%;
+        transform: translateY(-50%);
+        z-index: -2;
+    }
+
+    .plane-img {
+        position: absolute;
+        top: 50%;
+        right: 2%;
+        transform: translateY(-50%);
+        z-index: -2;
+    }
+}
+
+.trip-card {
+    border-radius: 18px;
+    background: var(--secondary);
+    transition: var(--transition);
+
+    img {
+        border-radius: 18px 18px 0 0;
+        width: 100%;
+    }
+
+    .trip-title {
+        transition: var(--transition);
+    }
+
+    .trip-body {
+        padding: 28px 24px;
+    }
+
+    .trip-meta {
+        margin-bottom: 30px;
+
+        @media #{rs.$bp-xxl} {
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            padding: 8px 14px;
+            color: var(--white);
+            text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 20rem;
+        }
+
+        ul {
+            li {
+                color: var(--heading);
+            }
+        }
+
+        .line {
+            width: 1px;
+            height: 85px;
+            background: var(--border);
+            flex-shrink: 0;
+        }
+
+        .trip-price {
+            display: flex;
+            align-items: baseline;
+            font-size: 28px;
+            color: var(--heading);
+
+            @media #{rs.$bp-xxl} {
+                font-size: 36px;
+            }
+
+            span {
+                font-size: 16px;
+                color: var(--text);
+                text-decoration: line-through;
+            }
+        }
+    }
+
+    &:hover,
+    &:focus {
+        transform: translateY(-8px);
+
+        .trip-title {
+            color: var(--primary);
+        }
+    }
+
+    &.style-two {
+        .trip-meta {
+            margin-bottom: 0;
+
+            ul {
+                li {
+                    display: flex;
+                    align-items: center;
+                    color: var(--text);
+                    gap: 6px;
+                    font-size: 14px;
+
+                    i {
+                        color: var(--primary);
+                    }
+
+                    @media #{rs.$bp-xxl} {
+                        font-size: 16px;
+                    }
+                }
+            }
+
+            .trip-price {
+                font-size: 20px;
+                font-weight: 600;
+
+                @media #{rs.$bp-xxl} {
+                    font-size: 24px;
+                }
+
+                span {
+                    margin-left: 4px;
+                    font-size: 16px;
+                    color: var(--text);
+                    text-decoration: line-through;
+                    font-weight: 400;
+                }
+            }
+        }
+    }
+}
+
+.trip-card-five {
+    border-radius: 210px 210px 0 0;
+    background: var(--secondary);
+    transition: var(--transition);
+
+    img {
+        border-radius: 210px 210px 0 0;
+        width: 100%;
+    }
+
+    .trip-title {
+        transition: var(--transition);
+    }
+
+    .trip-body {
+        padding: 28px 24px;
+    }
+
+    .trip-meta {
+        margin-bottom: 30px;
+
+        @media only screen and (min-width:1400px) {
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            padding: 8px 14px;
+            color: var(--white);
+            text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 20rem;
+        }
+
+        ul {
+            li {
+                color: var(--heading);
+            }
+        }
+
+        .line {
+            width: 1px;
+            height: 85px;
+            background: var(--border);
+            flex-shrink: 0;
+        }
+
+        .trip-price {
+            display: flex;
+            align-items: baseline;
+            font-size: 28px;
+            color: var(--heading);
+
+            @media only screen and (min-width:1400px) {
+                font-size: 36px;
+            }
+
+            span {
+                font-size: 16px;
+                color: var(--text);
+                text-decoration: line-through;
+            }
+        }
+    }
+
+
+    &:hover,
+    &:focus {
+        transform: translateY(-8px);
+
+        .trip-title {
+            color: var(--primary);
+        }
+    }
+}
+
+.tour-pack-nav {
+    gap: 40px;
+
+    .tour-pack-btn {
+        img {
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            margin-bottom: 24px;
+        }
+    }
+
+    >div {
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        text-align: center;
+
+        &.active {
+            .tour-pack-btn {
+                img {
+                    width: 180px;
+                    height: 180px;
+                    border: 8px solid var(--primary);
+                    margin-bottom: 0;
+                }
+            }
+
+            h3,
+            p {
+                display: none;
+            }
+        }
+    }
+}
+
+.tour-pack-content {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-direction: column;
+
+    @media #{rs.$bp-sm} {
+        flex-direction: row;
+    }
+
+    @media #{rs.$bp-xl} {
+        gap: 50px;
+    }
+
+    .tour-pack-img {
+        flex: 0 0 100%;
+        width: 100%;
+        border-radius: 18px;
+
+        @media #{rs.$bp-sm} {
+            flex: 0 0 50%;
+            width: 50%;
+        }
+
+        @media #{rs.$bp-xxl} {
+            flex: 0 0 60%;
+            width: 60%;
+        }
+
+        img {
+            border-radius: 18px;
+        }
+    }
+}
+
+.tour-types-card {
+    img {
+        border-radius: 18px;
+        margin-bottom: 20px;
+    }
+
+    .icon {
+        width: 54px;
+        height: 54px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--white);
+    }
+
+    p {
+        @media #{rs.$bp-xxl} {
+            font-size: 18px;
+        }
+    }
+}
