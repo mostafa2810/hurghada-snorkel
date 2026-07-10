@@ -1,0 +1,282 @@
+/* ----- Image curtain reveal (star-fish style) ----- */
+.motion-reveal {
+    position: relative;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.helaly-premium .motion-reveal {
+        visibility: visible;
+    }
+}
+
+.motion-reveal img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-thumbnail .motion-reveal {
+    overflow: hidden;
+}
+
+.featured-destination-card .motion-reveal {
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+}
+
+.featured-destination-card .motion-reveal img {
+    border-radius: 18px;
+}
+
+.trip-card .motion-reveal {
+    border-radius: 18px 18px 0 0;
+    overflow: hidden;
+}
+
+.trip-card .motion-reveal img {
+    border-radius: 18px 18px 0 0;
+}
+
+.team-thumb.motion-reveal > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* ----- Star Fish–style photos: image scale + magic cursor data-cursor="-opaque" on HTML ----- */
+body.helaly-premium {
+    a.motion-reveal.sf-photo-zoom {
+        display: block;
+    }
+
+    .sf-photo-zoom {
+        overflow: hidden;
+    }
+
+    .sf-photo-zoom > img {
+        display: block;
+        transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        will-change: transform;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+        .sf-photo-zoom:hover > img,
+        .sf-photo-zoom:focus-within > img {
+            transform: scale(1.1);
+        }
+    }
+
+    .sf-photo-zoom.is-sf-zoom-active > img {
+        transform: scale(1.1);
+    }
+
+    /* Decorative camera: keep float-bob-y keyframes; don’t override with zoom transform */
+    .feature-section-2 .right-shape.sf-photo-zoom:hover > img,
+    .feature-section-2 .right-shape.sf-photo-zoom:focus-within > img,
+    .feature-section-2 .right-shape.sf-photo-zoom.is-sf-zoom-active > img {
+        transform: none;
+    }
+
+    /* Blog cards keep .post-img position: absolute (avoid breaking layout). */
+    .blog-card .post-img.sf-photo-zoom {
+        position: absolute;
+    }
+
+    .footer-wrapper .gallery-post a.sf-photo-zoom {
+        display: block;
+        overflow: hidden;
+        border-radius: 8px;
+    }
+
+    /* Footer logo: not a hero photo — undo motion-reveal / sf-photo-zoom side effects if ever applied */
+    .footer-wrapper .footer-logo.motion-reveal,
+    .footer-section .sf-footer-logo-link.motion-reveal {
+        visibility: visible;
+        overflow: visible;
+    }
+
+    .footer-wrapper .footer-logo.sf-photo-zoom,
+    .footer-section .sf-footer-logo-link.sf-photo-zoom {
+        overflow: visible;
+    }
+
+    .footer-wrapper .footer-logo img,
+    .footer-section .sf-footer-logo-link img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .sf-photo-zoom-bg {
+        transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        will-change: transform;
+        transform-origin: center center;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .testimonial-card:hover .sf-photo-zoom-bg {
+            transform: scale(1.08);
+        }
+    }
+
+    .sf-photo-zoom-bg.is-sf-zoom-active {
+        transform: scale(1.08);
+    }
+}
+
+/* SplitText line wrappers */
+.motion-title .split-line {
+    overflow: hidden;
+}
+
+/* ----- Magic cursor: star-fish mousecursor.css (functional rules) + high z-index for Tourly header ----- */
+.cb-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10050;
+    contain: layout style size;
+    pointer-events: none;
+    will-change: transform;
+    transition: opacity 0.3s, color 0.4s;
+}
+
+/* Default dot fill — star-fish sets this in custom.css (.cb-cursor:before { background: var(--accent-color); }); mousecursor.css alone leaves :before transparent until -opaque/-text */
+.cb-cursor:before {
+    content: "";
+    position: absolute;
+    top: -24px;
+    left: -24px;
+    display: block;
+    width: 48px;
+    height: 48px;
+    transform: scale(0);
+    border-radius: 50%;
+    background: var(--primary);
+    transition: opacity 0.1s, transform 0.3s ease-in-out;
+}
+
+.cb-cursor-text {
+    position: absolute;
+    top: -18px;
+    left: -18px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0) rotate(10deg);
+    opacity: 0;
+    color: white;
+    font-size: 16px;
+    line-height: 20px;
+    text-align: center;
+    letter-spacing: -0.01em;
+    transition: opacity 0.4s, transform 0.3s;
+}
+
+@supports (mix-blend-mode: exclusion) {
+
+    .cb-cursor.-exclusion,
+    .cb-cursor.-opaque {
+        mix-blend-mode: exclusion;
+    }
+}
+
+@supports (mix-blend-mode: exclusion) {
+
+    .cb-cursor.-exclusion:before,
+    .cb-cursor.-opaque:before {
+        background: white;
+    }
+}
+
+.cb-cursor.-normal,
+.cb-cursor.-text {
+    mix-blend-mode: normal;
+}
+
+.cb-cursor.-normal:before,
+.cb-cursor.-text:before {
+    background: currentColor;
+}
+
+.cb-cursor.-inverse {
+    color: white;
+}
+
+.cb-cursor.-visible:before {
+    transform: scale(0.2);
+}
+
+.cb-cursor.-visible.-active:before {
+    transform: scale(0.23);
+    transition-duration: 0.2s;
+}
+
+.cb-cursor.-pointer:before {
+    transform: scale(0);
+}
+
+.cb-cursor.-text:before {
+    background: #000;
+    opacity: 0.8;
+    backdrop-filter: blur(10px);
+    transform: scale(1.7);
+}
+
+.cb-cursor.-text .cb-cursor-text {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.cb-cursor.-text.-active:before {
+    transform: scale(1.6);
+    transition-duration: 0.2s;
+}
+
+.cb-cursor.-opaque:before {
+    transform: scale(1.32);
+}
+
+.cb-cursor.-opaque.-active:before {
+    transform: scale(1.2);
+}
+
+.cb-cursor.-lg:before {
+    transform: scale(2);
+}
+
+.cb-cursor.-hidden:before {
+    transform: scale(0);
+}
+
+.helaly-premium.magic-cursor-on,
+.helaly-premium.magic-cursor-on a,
+.helaly-premium.magic-cursor-on button,
+.helaly-premium.magic-cursor-on [role="button"],
+.helaly-premium.magic-cursor-on input,
+.helaly-premium.magic-cursor-on textarea,
+.helaly-premium.magic-cursor-on select,
+.helaly-premium.magic-cursor-on label {
+    cursor: none;
+}
+
+@media only screen and (max-width: 991.98px) {
+    .helaly-premium.magic-cursor-on,
+    .helaly-premium.magic-cursor-on a,
+    .helaly-premium.magic-cursor-on button {
+        cursor: auto;
+    }
+
+    .cb-cursor {
+        display: none;
+    }
+}

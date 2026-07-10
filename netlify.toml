@@ -1,0 +1,12 @@
+# https://docs.netlify.com/configure-builds/file-based-configuration/
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Set in Netlify UI → Site settings → Environment variables (do not commit secrets):
+# SITE_ORIGIN = https://your-domain.com     (no trailing slash; used by HTML generators in prebuild)
+# VITE_GTM_ID = GTM-XXXXXXX                 (optional; Google Tag Manager container)
+# VITE_META_PIXEL_ID = 123456789012345      (optional; Meta Pixel ID, digits only)

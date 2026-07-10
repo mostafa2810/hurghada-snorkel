@@ -1,4 +1,34 @@
 import { getTourBySlug, parseTourSlugFromSearch } from './tours-data.js';
+import { recalcSidebarBookingForm } from './tour-booking-sidebar.js';
+
+function webpFromRaster(url) {
+  return url.replace(/\.(png|jpe?g)$/i, '.webp');
+}
+
+function backgroundImageSetFromUrl(originalUrl) {
+  if (!originalUrl || !/\.(png|jpe?g)$/i.test(originalUrl)) {
+    return originalUrl ? `url('${originalUrl}')` : '';
+  }
+  const webp = webpFromRaster(originalUrl);
+  const mime = /\.jpe?g$/i.test(originalUrl) ? 'image/jpeg' : 'image/png';
+  return `image-set(url('${webp}') type('image/webp'), url('${originalUrl}') type('${mime}'))`;
+}
+
+function setRasterPictureSources(img, rasterUrl) {
+  if (!img || !rasterUrl) return;
+  const webp = webpFromRaster(rasterUrl);
+  const picture = img.closest('picture');
+  if (picture) {
+    let source = picture.querySelector('source[type="image/webp"]');
+    if (!source) {
+      source = document.createElement('source');
+      source.type = 'image/webp';
+      picture.insertBefore(source, img);
+    }
+    source.srcset = webp;
+  }
+  img.src = rasterUrl;
+}
 
 function formatEur(n) {
   if (n == null || Number.isNaN(Number(n))) return '—';
@@ -20,8 +50,17 @@ function heroMetaPFor(tour) {
 }
 
 function setBookingSummary(tour) {
-  const lis = document.querySelectorAll('.tour-booking-summary li');
-  if (lis.length < 3) return;
+  const form = document.querySelector('form.tour-sidebar-booking-form');
+  if (form) {
+    form.dataset.adultEur = tour.adultEur != null ? String(tour.adultEur) : '';
+    form.dataset.childEur = tour.childEur != null ? String(tour.childEur) : '';
+    recalcSidebarBookingForm(form);
+    return;
+  }
+  const adultEl = document.querySelector('[data-booking-summary-adult]');
+  const childEl = document.querySelector('[data-booking-summary-child]');
+  const totalEl = document.querySelector('[data-booking-summary-total]');
+  if (!adultEl || !childEl || !totalEl) return;
   const adult = tour.adultEur != null ? formatEur(tour.adultEur) : 'On request';
   const child =
     tour.childEur != null ? formatEur(tour.childEur) : tour.adultEur != null ? '—' : 'On request';
@@ -31,9 +70,9 @@ function setBookingSummary(tour) {
   } else if (tour.adultEur != null && tour.childEur == null) {
     total = formatEur(tour.adultEur);
   }
-  lis[0].querySelector('span:last-child').textContent = adult;
-  lis[1].querySelector('span:last-child').textContent = child;
-  lis[2].querySelector('span:last-child').textContent = total;
+  adultEl.textContent = adult;
+  childEl.textContent = child;
+  totalEl.textContent = total;
 }
 
 function setWhatsappTitles(title) {
@@ -63,13 +102,13 @@ export function applyTourDetailsPage() {
 
   const breadcrumbBg = document.querySelector('.breadcrumb-section.jarallax, .breadcrumb-section.bg-img');
   if (breadcrumbBg && tour.gallery[0]) {
-    breadcrumbBg.style.backgroundImage = `url('${tour.gallery[0]}')`;
+    breadcrumbBg.style.backgroundImage = backgroundImageSetFromUrl(tour.gallery[0]);
   }
 
   const slides = swiperEl.querySelectorAll('.swiper-slide img');
   tour.gallery.forEach((src, i) => {
     if (slides[i]) {
-      slides[i].src = src;
+      setRasterPictureSources(slides[i], src);
       slides[i].alt = tour.title;
     }
   });
@@ -100,11 +139,11 @@ export function applyTourDetailsPage() {
     if (inlineRow) {
       const imgs = inlineRow.querySelectorAll('img');
       if (imgs[0]) {
-        imgs[0].src = tour.inlineImages[0];
+        setRasterPictureSources(imgs[0], tour.inlineImages[0]);
         imgs[0].alt = tour.title;
       }
       if (imgs[1]) {
-        imgs[1].src = tour.inlineImages[1];
+        setRasterPictureSources(imgs[1], tour.inlineImages[1]);
         imgs[1].alt = tour.title;
       }
     }

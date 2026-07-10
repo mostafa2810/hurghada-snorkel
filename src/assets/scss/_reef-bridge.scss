@@ -1,0 +1,141 @@
+/* Seaflow-inspired reef strip + floating diver — between featured destinations and trips */
+
+@keyframes helaly-reef-swim-x {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateX(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateX(22px);
+    }
+}
+
+@keyframes helaly-reef-swim-body {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(-2.5deg);
+    }
+}
+
+.helaly-reef-bridge {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    /* visible: clip/hidden here pairs with overflow-y:visible → y becomes auto and clips the diver. Body already clips x. */
+    overflow: visible;
+    line-height: 0;
+    background-color: var(--white, #fff);
+
+    min-height: 0;
+    padding-bottom: 0;
+    /* Sit clearly below “Red Sea highlights” + 3 cards (no negative overlap) */
+    margin-top: 0;
+    padding-top: clamp(12px, 2.5vw, 32px);
+    margin-bottom: clamp(-100px, -16vw, -48px);
+}
+
+.helaly-reef-bridge__bottom-shape {
+    position: relative;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    /* Light lift only — keeps reef + diver visually under the cards block */
+    transform: translateY(clamp(-36px, -6vw, -12px));
+
+    picture {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        line-height: 0;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* Diver is positioned against the reef PNG box so it reads as swimming in the coral band */
+    .helaly-reef-bridge__diver {
+        position: absolute;
+        z-index: 2;
+        left: 50%;
+        /* ~3× the prior “small” lift vs original clamp(14%, 20%, 30%) */
+        bottom: clamp(26%, 35%, 42%);
+        width: clamp(140px, 42vw, 360px);
+        max-width: min(92vw, 360px);
+        pointer-events: none;
+        animation: helaly-reef-swim-x 4s ease-in-out infinite;
+
+        picture {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            line-height: 0;
+        }
+
+        img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            animation: helaly-reef-swim-body 1.2s ease-in-out infinite;
+            transform-origin: center center;
+        }
+    }
+}
+
+@media only screen and (max-width: 991.98px) {
+    .helaly-reef-bridge__bottom-shape {
+        transform: translateY(clamp(-28px, -5vw, -10px));
+    }
+
+    .helaly-reef-bridge__bottom-shape .helaly-reef-bridge__diver {
+        bottom: clamp(24%, 33%, 40%);
+    }
+}
+
+@media only screen and (max-width: 575.98px) {
+    .helaly-reef-bridge {
+        padding-top: clamp(8px, 2vw, 20px);
+        /*
+         * Desktop uses negative margin-bottom to tuck trips under the reef art.
+         * On phones, .trip-section (z-index: 1) then paints on top and hides coral/diver.
+         * Zero margin + padding keeps the reef strip’s full height visible before trips.
+         */
+        margin-bottom: 0;
+        padding-bottom: clamp(20px, 5vw, 36px);
+    }
+
+    .helaly-reef-bridge__bottom-shape {
+        transform: translateY(0);
+    }
+
+    .helaly-reef-bridge__bottom-shape .helaly-reef-bridge__diver {
+        bottom: clamp(22%, 31%, 38%);
+        width: clamp(120px, 48vw, 280px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .helaly-reef-bridge__bottom-shape .helaly-reef-bridge__diver,
+    .helaly-reef-bridge__bottom-shape .helaly-reef-bridge__diver img {
+        animation: none;
+    }
+
+    .helaly-reef-bridge__bottom-shape .helaly-reef-bridge__diver {
+        transform: translateX(-50%);
+    }
+}

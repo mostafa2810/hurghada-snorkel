@@ -114,44 +114,42 @@ textarea {
 .contact-section {
     position: relative;
     z-index: 1;
+    isolation: isolate;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
+    padding-bottom: clamp(64px, 11vw, 140px);
 
     &::after {
         content: '';
         position: absolute;
-        z-index: -1;
-        top: 0;
-        left: 0;
+        z-index: 0;
+        inset: 0;
         width: 100%;
-        height: calc(100% - 80px);
-        background: rgba(0, 2, 110, 0.40);
-
-        @media #{rs.$bp-xl} {
-            height: calc(100% - 92px);
-        }
+        height: 100%;
+        background: linear-gradient(
+            180deg,
+            rgba(0, 2, 110, 0.48) 0%,
+            rgba(0, 2, 110, 0.38) 50%,
+            rgba(0, 2, 110, 0.52) 100%
+        );
+        pointer-events: none;
     }
 
-    &::before {
-        content: '';
-        position: absolute;
-        z-index: -1;
-        bottom: 0;
-        right: 0;
-        width: 100%;
-        height: 80px;
-        background-color: var(--white);
-
-        @media #{rs.$bp-xl} {
-            height: 92px;
-        }
+    > * {
+        position: relative;
+        z-index: 1;
     }
 
     .contact-form {
         padding: 40px;
-        background-color: var(--white);
         border-radius: 18px 18px 0 0;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.38);
+        border-bottom: none;
+        box-shadow: 0 20px 56px rgba(0, 0, 0, 0.18);
+        backdrop-filter: blur(18px) saturate(140%);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
 
         .form-group {
             position: relative;
@@ -164,6 +162,12 @@ textarea {
                 z-index: 2;
                 color: var(--text);
             }
+        }
+
+        .form-control.bg-secondary,
+        .tourly-select2.bg-secondary {
+            background-color: rgba(255, 255, 255, 0.94) !important;
+            border: 1px solid rgba(255, 255, 255, 0.55);
         }
 
         .tourly-select2 {
@@ -194,17 +198,134 @@ textarea {
     }
 
     .submit-btn {
-        padding: 16px 40px;
-        background-color: var(--primary);
+        padding: 12px 40px 20px;
         border-radius: 0 0 18px 18px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
 
         .btn {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            background: rgba(255, 255, 255, 0.12) !important;
+            color: var(--white) !important;
+            font-weight: 600;
+            padding-block: 14px;
+            backdrop-filter: blur(14px) saturate(140%);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+            transition:
+                background-color 0.28s ease,
+                border-color 0.28s ease,
+                box-shadow 0.28s ease,
+                transform 0.2s ease;
 
-            &:hover,
-            &:focus {
-                background-color: var(--heading);
-                color: var(--white);
+            &:hover {
+                background-color: rgba(70, 204, 211, 0.38) !important;
+                border-color: rgba(255, 255, 255, 0.72) !important;
+                color: var(--white) !important;
+                box-shadow:
+                    0 0 0 1px rgba(70, 204, 211, 0.4),
+                    0 8px 36px rgba(70, 204, 211, 0.45);
             }
+
+            &:focus-visible {
+                background-color: rgba(70, 204, 211, 0.32) !important;
+                border-color: rgba(255, 255, 255, 0.8) !important;
+                color: var(--white) !important;
+                box-shadow:
+                    0 0 0 2px rgba(70, 204, 211, 0.55),
+                    0 8px 36px rgba(70, 204, 211, 0.4);
+                outline: none;
+            }
+
+            &:active {
+                background-color: rgba(70, 204, 211, 0.58) !important;
+                border-color: rgba(255, 255, 255, 0.9) !important;
+                color: var(--white) !important;
+                box-shadow:
+                    0 0 0 1px rgba(70, 204, 211, 0.55),
+                    0 4px 28px rgba(70, 204, 211, 0.55),
+                    0 0 48px rgba(70, 204, 211, 0.4);
+                transform: scale(0.992);
+            }
+        }
+    }
+
+    .happy-counts {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+        backdrop-filter: blur(16px) saturate(140%);
+        -webkit-backdrop-filter: blur(16px) saturate(140%);
+
+        &::before {
+            display: none;
+        }
+
+        .counter,
+        .counter span {
+            color: var(--primary);
+        }
+
+        .h5,
+        .h4 {
+            color: var(--primary);
+        }
+    }
+
+    /* Home contact: more usable width + breathing room on small phones */
+    @media (max-width: 575.98px) {
+        > .container {
+            max-width: 100%;
+            padding-left: max(12px, env(safe-area-inset-left, 0px));
+            padding-right: max(12px, env(safe-area-inset-right, 0px));
+        }
+
+        .contact-form {
+            padding: 26px clamp(10px, 3.5vw, 16px) 28px;
+            border-radius: 14px 14px 0 0;
+        }
+
+        .submit-btn {
+            padding: 14px clamp(10px, 3.5vw, 16px) 22px;
+            border-radius: 0 0 14px 14px;
+        }
+
+        .contact-form .form-group label {
+            right: clamp(10px, 3vw, 14px);
+        }
+
+        .contact-form .form-control.bg-secondary {
+            height: auto;
+            min-height: 52px;
+            padding: 14px 16px;
+        }
+
+        .contact-form .form-group:has(> label) .form-control.bg-secondary {
+            padding-right: 52px;
+        }
+
+        .contact-form textarea.form-control.bg-secondary {
+            min-height: 148px;
+            padding: 16px 52px 16px 16px;
+        }
+
+        .contact-form .tourly-select2.bg-secondary {
+            min-height: 52px;
+            line-height: 52px;
+            padding-inline: 18px;
+        }
+
+        .contact-form .tourly-select2::after {
+            right: 18px;
+        }
+
+        .submit-btn .btn {
+            padding-block: 16px;
         }
     }
 }

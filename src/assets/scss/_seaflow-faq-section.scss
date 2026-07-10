@@ -1,0 +1,252 @@
+/* Seaflow-style FAQ block before footer — scoped under .seaflow-faq-block */
+
+.seaflow-faq-block {
+    --sf-theme: rgb(15, 185, 177);
+    --theme: var(--sf-theme);
+
+    @keyframes sf-faq-float-bob-x {
+        0% {
+            transform: translateX(30px);
+        }
+
+        50% {
+            transform: translateX(10px);
+        }
+
+        100% {
+            transform: translateX(30px);
+        }
+    }
+
+    .float-bob-x {
+        animation: sf-faq-float-bob-x 3s linear infinite;
+    }
+
+    .faq-section.section-padding.fix {
+        padding: 120px 0;
+        overflow: visible;
+
+        @media (max-width: 1199.98px) {
+            padding: 100px 0;
+        }
+
+        @media (max-width: 991.98px) {
+            padding: 80px 0;
+        }
+
+        @media (max-width: 575.98px) {
+            padding: 64px 0;
+        }
+    }
+
+    .faq-wrapper {
+        background-color: rgb(15, 185, 177);
+        padding: 80px;
+        border-radius: 30px;
+        position: relative;
+        overflow: hidden;
+
+        @media (max-width: 1399.98px) {
+            padding: 50px 40px;
+        }
+
+        @media (max-width: 991.98px) {
+            padding: 40px 28px;
+            border-radius: 24px;
+        }
+
+        @media (max-width: 575.98px) {
+            padding: 28px 18px;
+            border-radius: 18px;
+        }
+    }
+
+    .faq-wrapper .shape-1 {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        z-index: 0;
+        pointer-events: none;
+
+        img {
+            display: block;
+            max-width: min(280px, 55vw);
+            height: auto;
+        }
+
+        @media (max-width: 1399.98px) {
+            display: none;
+        }
+    }
+
+    .faq-wrapper .row {
+        position: relative;
+        z-index: 1;
+    }
+
+    .faq-wrapper .faq-items .accordion .accordion-item {
+        border: none;
+        margin-bottom: 15px;
+        background-color: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 0;
+        border-radius: 15px !important;
+
+        @media (max-width: 575.98px) {
+            margin-bottom: 12px;
+            border-radius: 12px !important;
+        }
+    }
+
+    .faq-wrapper .faq-items .accordion .accordion-item h2 button {
+        font-size: 20px;
+        line-height: 1.25;
+        font-weight: 700;
+        box-shadow: none;
+        padding: 28px 52px 28px 20px;
+        color: rgb(255, 255, 255);
+        text-transform: capitalize;
+        word-break: break-word;
+
+        @media (max-width: 1399.98px) {
+            font-size: 18px;
+            padding: 24px 48px 24px 18px;
+        }
+
+        @media (max-width: 575.98px) {
+            font-size: 15px;
+            padding: 18px 44px 18px 14px;
+        }
+    }
+
+    .faq-wrapper .faq-items .accordion .accordion-item .accordion-body {
+        background-color: #fff;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+        padding-left: 20px;
+        padding-right: 16px;
+        padding-top: 0;
+        padding-bottom: 28px;
+
+        @media (max-width: 575.98px) {
+            padding-left: 14px;
+            padding-right: 14px;
+            padding-bottom: 20px;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+    }
+
+    .faq-wrapper .faq-items .accordion .accordion-item .accordion-body p {
+        color: rgb(70, 90, 110);
+        line-height: 26px;
+        font-weight: 400;
+        font-size: 16px;
+        text-align: left;
+        max-width: 556px;
+        margin: 0;
+        text-transform: none;
+
+        @media (max-width: 575.98px) {
+            width: 100%;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+    }
+
+    .faq-wrapper .faq-items .accordion .accordion-button {
+        position: relative;
+        background-color: #fff;
+        color: var(--theme) !important;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+
+        @media (max-width: 575.98px) {
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        &::after {
+            display: none;
+        }
+
+        &::before {
+            position: absolute;
+            content: '\f077';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            top: 50%;
+            right: 20px;
+            margin-top: -9px;
+            font-size: 18px;
+            line-height: 1;
+            text-align: center;
+            transition: all 0.4s ease-in-out;
+            color: var(--theme);
+
+            @media (max-width: 575.98px) {
+                right: 14px;
+                font-size: 16px;
+            }
+        }
+    }
+
+    .faq-wrapper .faq-items .accordion .accordion-button.collapsed {
+        background-color: transparent;
+        color: #fff !important;
+
+        &::before {
+            content: '\f078';
+            color: #fff;
+        }
+    }
+
+    .faq-wrapper .faq-content {
+        margin-left: 95px;
+
+        @media (max-width: 1399.98px) {
+            margin-left: 0;
+            text-align: center;
+        }
+
+        @media (min-width: 992px) {
+            text-align: left;
+        }
+    }
+
+    .faq-wrapper .faq-content .section-title .sub-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+        display: inline-block;
+        line-height: 1;
+        margin-bottom: 16px;
+        text-transform: capitalize;
+    }
+
+    .faq-wrapper .faq-content .section-title h2 {
+        margin: 0;
+        color: #fff;
+        font-weight: 700;
+        text-transform: capitalize;
+        font-size: clamp(1.5rem, 4vw, 2.75rem);
+        line-height: 1.15;
+        word-break: break-word;
+    }
+
+    .faq-wrapper .faq-content .text {
+        margin-top: 15px;
+        max-width: 519px;
+        margin-left: auto;
+        margin-right: auto;
+        color: #fff;
+        text-transform: none;
+        font-size: clamp(0.9rem, 2.5vw, 1rem);
+        line-height: 1.55;
+
+        @media (min-width: 992px) {
+            margin-left: 0;
+            margin-right: 0;
+        }
+    }
+}

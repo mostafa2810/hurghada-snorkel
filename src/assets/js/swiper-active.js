@@ -155,26 +155,70 @@ window.addEventListener("DOMContentLoaded", function () {
     const testimonialSwiper = document.getElementById('testimonialSwiper');
 
     if (testimonialSwiper) {
-        new Swiper(testimonialSwiper, {
-            loop: true,
-            slidesPerView: 'auto',
-            spaceBetween: 30,
+        const isAvatarLayout = testimonialSwiper.dataset.testimonialLayout === 'avatar';
+        /* rewind avoids loop clone bugs (empty track / slides stuck off-screen) */
+        const testimonialConfig = {
+            rewind: true,
+            slidesPerView: 1,
+            slidesPerGroup: 1,
+            spaceBetween: 20,
             grabCursor: true,
             watchSlidesProgress: true,
+            watchOverflow: true,
+            autoplay: {
+                delay: 4800,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
             navigation: {
                 nextEl: '.testimonial-button-next',
                 prevEl: '.testimonial-button-prev',
             },
-        });
+        };
+        if (isAvatarLayout) {
+            testimonialConfig.breakpoints = {
+                992: { slidesPerView: 2, spaceBetween: 24 },
+                1400: { slidesPerView: 2, spaceBetween: 28 },
+            };
+        } else {
+            testimonialConfig.breakpoints = {
+                768: {
+                    slidesPerView: 'auto',
+                    spaceBetween: 30,
+                },
+            };
+        }
+        testimonialConfig.observer = true;
+        testimonialConfig.observeParents = true;
+        testimonialConfig.observeSlideChildren = true;
 
-        testimonialSwiper.querySelectorAll('.testimonial-card').forEach(slide => {
-            slide.addEventListener('click', () => {
-                testimonialSwiper.querySelectorAll('.testimonial-card').forEach(s => {
-                    s.classList.remove('slide-expand');
-                });
-                slide.classList.add('slide-expand');
-            });
+        const testimonialInstance = new Swiper(testimonialSwiper, testimonialConfig);
+
+        const relayoutTestimonials = () => {
+            testimonialInstance.update();
+        };
+        requestAnimationFrame(() => {
+            relayoutTestimonials();
+            requestAnimationFrame(relayoutTestimonials);
         });
+        window.addEventListener('load', relayoutTestimonials, { once: true });
+        if (typeof ResizeObserver !== 'undefined') {
+            const ro = new ResizeObserver(() => relayoutTestimonials());
+            ro.observe(testimonialSwiper);
+        }
+
+        if (!isAvatarLayout) {
+            const expandBreakpoint = 768;
+            testimonialSwiper.querySelectorAll('.testimonial-card').forEach((slide) => {
+                slide.addEventListener('click', () => {
+                    if (window.innerWidth < expandBreakpoint) return;
+                    testimonialSwiper.querySelectorAll('.testimonial-card').forEach((s) => {
+                        s.classList.remove('slide-expand');
+                    });
+                    slide.classList.add('slide-expand');
+                });
+            });
+        }
     }
 
     // 1.5.0 Premier Destination Swiper Slide

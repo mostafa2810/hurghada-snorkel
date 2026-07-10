@@ -1,3 +1,6 @@
+// Marketing tags (GTM + Meta Pixel) after cookie consent — must load before cookiealert
+import './analytics-consent.js';
+
 // Import CSS
 import '../css/tabler-icons.min.css';
 import '../css/flaticon.css';
@@ -69,6 +72,7 @@ window.jarallax = jarallax;
 import gsap from "gsap";
 window.gsap = gsap;
 import './gsap-animation.js';
+import './home-premium-motion.js';
 
 // Active
 import './active.js';

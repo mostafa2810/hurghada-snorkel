@@ -1,14 +1,26 @@
 import { defineConfig } from 'vite';
-import { resolve } from 'path';
+import { resolve, relative, join } from 'path';
 import fs from 'fs';
 
-const htmlFiles = fs.readdirSync('./src')
-  .filter(file => file.endsWith('.html'))
-  .reduce((entries, file) => {
-    const name = file.replace('.html', '');
-    entries[name] = resolve(__dirname, 'src', file);
-    return entries;
-  }, {});
+const srcDir = resolve(__dirname, 'src');
+
+function collectHtmlInputs(dir, baseDir = dir, entries = {}) {
+  for (const name of fs.readdirSync(dir)) {
+    if (name === 'node_modules' || name === 'assets' || name === 'scripts') continue;
+    const full = join(dir, name);
+    const st = fs.statSync(full);
+    if (st.isDirectory()) {
+      collectHtmlInputs(full, baseDir, entries);
+    } else if (name.endsWith('.html') && !name.endsWith('.template.html')) {
+      const rel = relative(baseDir, full).replace(/\\/g, '/');
+      const key = rel.replace(/\.html$/, '').replace(/\//g, '_') || 'index';
+      entries[key] = full;
+    }
+  }
+  return entries;
+}
+
+const htmlFiles = collectHtmlInputs(srcDir);
 
 /** Inline before `</head>` so the preloader covers the page while Vite loads CSS via JS (avoids FOUC). */
 function criticalCssPlugin() {
@@ -23,7 +35,6 @@ function criticalCssPlugin() {
         align-items: center;
         justify-content: center;
       }
-      /* Bootstrap visually-hidden — قبل تحميل bootstrap كانت كلمة Loading تبان */
       #preloader .visually-hidden {
         position: absolute !important;
         width: 1px !important;
@@ -35,7 +46,6 @@ function criticalCssPlugin() {
         white-space: nowrap !important;
         border: 0 !important;
       }
-      /* نفس منطق Bootstrap spinner-grow */
       #preloader .spinner-grow {
         display: inline-block;
         width: 2rem;
@@ -71,25 +81,23 @@ export default defineConfig({
     outDir: '../dist',
     emptyOutDir: true,
     rollupOptions: {
-      input: htmlFiles
-    }
+      input: htmlFiles,
+    },
   },
   server: {
     port: 8000,
-    /* يقلل مشاكل localhost / IPv6 في بعض المتصفحات (مثل Brave) */
     host: '127.0.0.1',
   },
   css: {
     preprocessorOptions: {
-       scss: {
-         silenceDeprecations: [
-           'import',
-           'mixed-decls',
-           'color-functions',
-           'global-builtin',
-           'legacy-js-api',
-         ],
-       },
+      scss: {
+        silenceDeprecations: [
+          'import',
+          'color-functions',
+          'global-builtin',
+          'legacy-js-api',
+        ],
+      },
     },
- },
+  },
 });

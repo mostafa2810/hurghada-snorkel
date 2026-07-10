@@ -1,0 +1,242 @@
+export const ar = {
+  title: 'باراشوت مائي — إطلالة من الأعلى على البحر الأحمر',
+  locationLine: 'الغردقة · انطلاق من الشاطئ بمركب سريع',
+  activityType: 'باراشوت · طيران فردي أو ثنائي',
+  schedule: 'مواعيد يومية · حسب الريح والبحر',
+  groupSize: 'فردي أو ثنائي · مناسب لأول مرة',
+  reviewLabel: '(منظر بانورامي)',
+  adultEur: 25,
+  childEur: null,
+  priceCta: '25 يورو / للشخص',
+  contentPair: [
+    'ارفع بمظلة شراعية خلف مركب سريع فوق مياه البحر الأحمر — مناظر تركواز، شواطئ ذهبية، وسواحل صحراوية من زاوية نادرة.',
+    'تجربة آمنة ومبسّطة لمن يجرّب أول مرة ولعشاق الإثارة؛ تسري قواعد عمر ووزن، ولا تُشغَّل إلا بظروف مناسبة.',
+  ],
+  richExtra: {
+    tagline: 'باراشوت في الغردقة — فردي أو ثنائي، نحو 15 دقيقة في الهواء.',
+    programHeading: 'أبرز ما في التجربة',
+    facts: [
+      ['الوقت الإجمالي', 'نحو 30 دقيقة للتجربة كاملة'],
+      ['في الهواء', 'نحو 15 دقيقة'],
+      ['الارتفاع', 'حتى نحو 200 قدم فوق الماء'],
+      ['الخيارات', 'فردي أو ثنائي'],
+    ],
+    program: [
+      {
+        title: 'مناظر علوية',
+        paragraphs: ['ارتفاع فوق البحر مع إطلالة بانورامية على الساحل.'],
+      },
+      {
+        title: 'فردي أو ثنائي',
+        paragraphs: ['طيران منفرد أو بجانب صديق — حسب الحجز.'],
+      },
+      {
+        title: 'الإحساس',
+        paragraphs: ['نسيم مفتوح ووميض البحر تحتك.'],
+      },
+      {
+        title: 'الساحل',
+        paragraphs: ['مشاهدة شواطئ الغردقة والخط الساحلي الصحراوي من أعلى.'],
+      },
+    ],
+    included: [
+      'جولة باراشوت بسحب المركب (حسب التشغيل اليومي)',
+      'إعداد فردي أو ثنائي حسب الحجز',
+      'مساعدة الطاقم وإيجاز أمان',
+      'مشاهد ساحلية كلاسيكية',
+    ],
+    whyChoose: [
+      'إثارة مميزة دون أن تشغل يوماً كاملاً',
+      'مناسبة لكثير من المبتدئين',
+      'ذكريات وصور مميزة من الغردقة',
+    ],
+    whatToBring: 'ملابس سباحة أو منشفة إن تأطرت قطرات، واقٍ شمس، قبعة، كاميرا مقاوِمة للماء.',
+    footerNote: 'للاستفسارات راسلنا.',
+    pricingNote: 'سعر إرشادي ~25 يورو للفرد — أكّد التاريخ والظروف عند الحجز.',
+  },
+};
+
+export const de = {
+  title: 'Parasailing über dem Roten Meer Hurghada',
+  locationLine: 'Hurghada · Startspeedboot vom Strand',
+  activityType: 'Parasailing · Solo oder Tandem',
+  schedule: 'Tägliche Slots · Wind/Wetter',
+  groupSize: 'Solo/Tandem · Einsteiger ok',
+  reviewLabel: '(Ausblick)',
+  adultEur: 25,
+  childEur: null,
+  priceCta: '€25 Person',
+  contentPair: [
+    'Schweben hinter dem Speedboot über türkisfarbenem Wasser — einzigartige Aussicht auf Wüste & Küste.',
+    'Streng sicher geführt; Mindest-/Maximalgewicht beachten; nur bei passenden Bedingungen.',
+  ],
+  richExtra: {
+    tagline: '~15 Minuten im Segel — Solo oder Tandem.',
+    programHeading: 'Highlights',
+    facts: [
+      ['Gesamt', '~30 Minuten'],
+      ['In der Luft', '~15 Minuten'],
+      ['Höhe', 'Bis ca. 200 ft'],
+      ['Optionen', 'Solo/Tandem'],
+    ],
+    program: [
+      { title: 'Panorama', paragraphs: ['Weitblick auf Küste und Riff.'] },
+      { title: 'Setup', paragraphs: ['Allein oder zu zweit möglich.'] },
+      { title: 'Feeling', paragraphs: ['Wind & weites Meer unter Ihnen.'] },
+      { title: 'Kulisse', paragraphs: ['Goldene Strände & Wüstenküste.'] },
+    ],
+    included: ['Flug mit Crew', 'Briefing', 'Ausrüstung'],
+    whyChoose: ['Kurz & spektakulär', 'Viele Erstflieger', 'Perfekte Fotos'],
+    whatToBring: 'Handtuch, SPF, wasserfeste Cam.',
+    footerNote: 'Fragen? Kontakt.',
+    pricingNote: 'Richtpreis €25 — bestätigen.',
+  },
+};
+
+export const ro = {
+  title: 'Parasailing deasupra Mării Roșii — Hurghada',
+  locationLine: 'Hurghada · lansare cu barcă rapidă',
+  activityType: 'Parasailing · solo sau tandem',
+  schedule: 'Sloturi zilnice · vânt & mare',
+  groupSize: 'Solo sau tandem',
+  reviewLabel: '(vederi panoramice)',
+  adultEur: 25,
+  childEur: null,
+  priceCta: '€25 / persoană',
+  contentPair: [
+    'Zbor lin cu parasail tractat de barcă — apă turcoaz și coastă aridă de sus.',
+    'Operare în condiții sigure; reguli de vârstă și greutate.',
+  ],
+  richExtra: {
+    tagline: '~15 minute în aer, solo sau tandem.',
+    programHeading: 'Momente',
+    facts: [
+      ['Timp total', '~30 minute'],
+      ['În zbor', '~15 minute'],
+      ['Înălțime', 'Până la ~200 ft'],
+      ['Mod', 'Solo/tandem'],
+    ],
+    program: [
+      { title: 'Panorama', paragraphs: ['Perspectivă unică asupra litoralului.'] },
+      { title: 'Opțiuni', paragraphs: ['Singur sau cu un prieten.'] },
+      { title: 'Senzații', paragraphs: ['Vânt proaspăt deasupra apei.'] },
+      { title: 'Peisaj', paragraphs: ['Plaje aurii și deșert.'] },
+    ],
+    included: ['Zbor tractat', 'Briefing siguranță', 'Echipaj'],
+    whyChoose: ['Scurt, dar memorabil', 'Potrivit începători', 'Poze spectaculoase'],
+    whatToBring: 'Prosop, SPF, cameră rezistentă la apă.',
+    footerNote: 'Contact.',
+    pricingNote: '~€25 — confirmați.',
+  },
+};
+
+export const pl = {
+  title: 'Parasailing nad Morzem Czerwonym — Hurghada',
+  locationLine: 'Hurghada · start motorówką',
+  activityType: 'Lot spadochronem · solo lub w tandemie',
+  schedule: 'Sloty codziennie · wiatr i morze',
+  groupSize: 'Solo lub dwoje',
+  reviewLabel: '(widoki)',
+  adultEur: 25,
+  childEur: null,
+  priceCta: '€25 / osoba',
+  contentPair: [
+    'Lot za motorówką nad turkusową wodą i pustynnym wybrzeżem.',
+    'Bezpieczna organizacja; obowiązują limity wieku i wagi.',
+  ],
+  richExtra: {
+    tagline: '~15 minut w powietrzu — solo lub tandem.',
+    programHeading: 'Najważniejsze',
+    facts: [
+      ['Łącznie', '~30 minut'],
+      ['Lot', '~15 minut'],
+      ['Wysokość', 'do ~200 ft'],
+      ['Tryb', 'solo/tandem'],
+    ],
+    program: [
+      { title: 'Panorama', paragraphs: ['Kurort z góry wygląda wyjątkowo.'] },
+      { title: 'Opcje', paragraphs: ['Sam lub obok kogoś bliskiego.'] },
+      { title: 'Przeżycie', paragraphs: ['Wiatr i szerokie morze.'] },
+      { title: 'Krajobraz', paragraphs: ['Płazy i pustynia w jednym kadrze.'] },
+    ],
+    included: ['Lot', 'Instruktaż', 'Załoga'],
+    whyChoose: ['Krótko i efektownie', 'Dla nowicjuszy', 'Świetne zdjęcia'],
+    whatToBring: 'Ręcznik, krem, wodoodporny aparat.',
+    footerNote: 'Pytania? Napisz.',
+    pricingNote: '~€25 — potwierdź.',
+  },
+};
+
+export const ru = {
+  title: 'Парасейлинг над Красным морем — Хургада',
+  locationLine: 'Хургада · запуск с катера',
+  activityType: 'Полёт на парашюте · соло или тандем',
+  schedule: 'Слоты ежедневно · по ветру и морю',
+  groupSize: 'Соло или вдвоём',
+  reviewLabel: '(панорама)',
+  adultEur: 25,
+  childEur: null,
+  priceCta: '€25 / человек',
+  contentPair: [
+    'Подъём за катером над бирюзовой водой — вид на пляжи и пустынное побережье.',
+    'Работаем при подходящих условиях; действуют ограничения по весу и возрасту.',
+  ],
+  richExtra: {
+    tagline: 'Около 15 минут в воздухе — соло или вдвоём.',
+    programHeading: 'Акценты',
+    facts: [
+      ['Общее время', '~30 минут'],
+      ['В воздухе', '~15 минут'],
+      ['Высота', 'до ~200 ft'],
+      ['Режим', 'соло/тандем'],
+    ],
+    program: [
+      { title: 'Вид', paragraphs: ['Курорт с высоты птичьего полёта.'] },
+      { title: 'Формат', paragraphs: ['Один или в паре.'] },
+      { title: 'Эмоции', paragraphs: ['Ветер и блеск моря внизу.'] },
+      { title: 'Пейзаж', paragraphs: ['Пляж и пустыня на горизонте.'] },
+    ],
+    included: ['Буксировка катером', 'Инструктаж', 'Помощь экипажа'],
+    whyChoose: ['Ярко и недолго', 'Подходит многим новичкам', 'Фото на память'],
+    whatToBring: 'Полотенце, SPF, водозащитная камера.',
+    footerNote: 'Напишите, если вопросы.',
+    pricingNote: 'Ориентир €25 — уточняйте.',
+  },
+};
+
+export const es = {
+  title: 'Parasailing sobre el mar Rojo — Hurghada',
+  locationLine: 'Hurghada · lancha rápida',
+  activityType: 'Vuelo en paracaídas · solo o tándem',
+  schedule: 'Turnos diarios · viento y mar',
+  groupSize: 'Solo o tándem',
+  reviewLabel: '(vistas)',
+  adultEur: 25,
+  childEur: null,
+  priceCta: '€25 / persona',
+  contentPair: [
+    'Elevaos remolcados por lancha sobre aguas turquesas y la costa árida.',
+    'Operación segura; normas de edad y peso; solo con condiciones adecuadas.',
+  ],
+  richExtra: {
+    tagline: '~15 minutos en el aire — solo o en tándem.',
+    programHeading: 'Destacados',
+    facts: [
+      ['Tiempo total', '~30 minutos'],
+      ['En el aire', '~15 minutos'],
+      ['Altura', 'hasta ~200 ft'],
+      ['Modo', 'solo/tándem'],
+    ],
+    program: [
+      { title: 'Panorama', paragraphs: ['Costa y mar desde las alturas.'] },
+      { title: 'Opciones', paragraphs: ['Volad solo o acompañado.'] },
+      { title: 'Sensación', paragraphs: ['Brisa abierta y mar brillante.'] },
+      { title: 'Paisaje', paragraphs: ['Playas doradas y desierto cercano.'] },
+    ],
+    included: ['Remolque en barco', 'Briefing', 'Tripulación'],
+    whyChoose: ['Corto y espectacular', 'Apto primerizos', 'Fotos icónicas'],
+    whatToBring: 'Toalla, protector, cámara acuática.',
+    footerNote: 'Escríbenos.',
+    pricingNote: '~€25 — confirmar.',
+  },
+};

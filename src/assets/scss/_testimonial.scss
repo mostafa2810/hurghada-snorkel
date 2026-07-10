@@ -67,11 +67,18 @@
     }
 
     &.slide-expand {
-        width: 620px !important;
+        width: 100% !important;
+        max-width: 100%;
+        box-sizing: border-box;
         background-image: none !important;
         background-color: var(--white);
         border: 1px solid rgba(118, 118, 118, 0.20);
         pointer-events: none;
+
+        @media #{rs.$bp-lg} {
+            width: 620px !important;
+            max-width: none;
+        }
 
         @media #{rs.$bp-xxl} {
             width: 845px !important;
@@ -231,6 +238,14 @@
 }
 
 .testimonial-section {
+    &#testimonials {
+        scroll-margin-top: 100px;
+
+        @media (max-width: 991.98px) {
+            scroll-margin-top: 84px;
+        }
+    }
+
     .jarallax-container {
         border-radius: 18px;
     }
@@ -971,5 +986,126 @@ background: rgba(0, 2, 110, 0.94);
         top: 0;
         left: 0;
         z-index: -100;
+    }
+}
+
+/* Helaly home (#testimonials): quote cards + circular avatar by name (no banner strip) */
+body.helaly-premium .testimonial-section#testimonials {
+    .testimonial-swiper .swiper-slide {
+        height: auto;
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    .testimonial-swiper .swiper-wrapper {
+        align-items: stretch;
+    }
+
+    /* Swiper needs a clipping rect; overflow:visible breaks translate + rewind/loop math */
+    .testimonial-swiper.swiper {
+        overflow: hidden;
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .testimonial-card.testimonial-card--quote {
+        display: block;
+        width: 100% !important;
+        max-width: 400px;
+        flex-shrink: 0;
+        height: auto;
+        min-height: 0;
+        margin-top: 0;
+        cursor: grab;
+        background: none !important;
+        background-color: var(--white);
+        border: 1px solid rgba(118, 118, 118, 0.2);
+        border-radius: 18px;
+        box-shadow: 0 12px 36px rgba(17, 19, 48, 0.07);
+
+        &:active {
+            cursor: grabbing;
+        }
+
+        .testimonial-content {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            flex: none;
+            width: 100%;
+            max-width: 100%;
+            padding: 1.35rem 1.3rem 1.3rem;
+            border-radius: 18px;
+            opacity: 1 !important;
+            visibility: visible !important;
+
+            .testimonial-quote-icon {
+                flex-shrink: 0;
+            }
+
+            .testimonial-text {
+                margin-top: 12px;
+                font-size: 1rem;
+                line-height: 1.62;
+                color: var(--heading);
+
+                @media #{rs.$bp-lg} {
+                    font-size: 1.0625rem;
+                }
+            }
+
+            .border-top {
+                margin: 1.15rem 0 1rem;
+            }
+        }
+
+        .testimonial-author {
+            margin-top: 0;
+        }
+
+        .testimonial-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid color-mix(in srgb, var(--primary) 38%, transparent);
+            box-shadow: 0 4px 14px rgba(17, 19, 48, 0.08);
+
+            @media #{rs.$bp-md} {
+                width: 64px;
+                height: 64px;
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+        }
+
+        .testimonial-author-meta {
+            .h4 {
+                font-size: 1.05rem;
+                font-weight: 700;
+                color: var(--heading);
+            }
+
+            span {
+                display: block;
+                margin-top: 0.2rem;
+                font-size: 0.9rem;
+                color: var(--text);
+                opacity: 0.88;
+            }
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        .testimonial-card.testimonial-card--quote {
+            max-width: none;
+        }
     }
 }

@@ -40,15 +40,23 @@
 
 @use 'rs';
 @use 'reboot';
+@use 'home-starfish-theme';
+@use 'rtl';
 @use 'miscellaneous';
 @use 'preloader';
 @use 'jarallax';
 @use 'header';
+@use 'nav-lang';
 @use 'hero';
 @use 'about';
 @use 'destination';
+@use 'reef-bridge';
 @use 'trip';
 @use 'deals';
+@use 'feature-seaflow';
+@use 'seaflow-adventure-section';
+@use 'seaflow-team-section';
+@use 'seaflow-faq-section';
 @use 'follow';
 @use 'flight';
 @use 'feature';
@@ -58,11 +66,13 @@
 @use 'video';
 @use 'blog';
 @use 'footer';
+@use 'footer-seaflow';
 @use 'cta';
 @use 'cookie';
 @use 'contact';
 @use 'faq';
 @use 'breadcrumb';
+@use 'premium-motion';
 @use 'timeline';
 @use 'price';
 @use 'login';

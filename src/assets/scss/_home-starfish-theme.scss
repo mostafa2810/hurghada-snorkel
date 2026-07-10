@@ -1,0 +1,229 @@
+/* Star Fish fonts + palette — site-wide when body.helaly-premium */
+
+body.helaly-premium {
+    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+
+    #smooth-wrapper {
+        overflow-x: hidden;
+        overflow-x: clip;
+        max-width: 100%;
+    }
+
+    /* Star Fish :root → Tourly tokens */
+    --primary: #46ccd3;
+    --primary-hover: #3ab3ba;
+    --primary-100: rgba(70, 204, 211, 0.15);
+    --secondary: #cee2ee;
+    --heading: #111330;
+    --text: #595a6f;
+    --text-hover: #111330;
+    --text-two: #6a6b7c;
+    --border: rgba(17, 19, 48, 0.14);
+    --bg: #111330;
+    --gray: #f6f3f0;
+    --white: #ffffff;
+
+    --font-primary: "Manrope", sans-serif;
+    --font-montez: "Bricolage Grotesque", sans-serif;
+
+    /* Bootstrap utilities on home */
+    --bs-primary: #46ccd3;
+    --bs-primary-rgb: 70, 204, 211;
+    --bs-link-color: #46ccd3;
+    --bs-link-hover-color: #3ab3ba;
+    --bs-secondary: #cee2ee;
+    --bs-secondary-rgb: 206, 226, 238;
+    --bs-dark: #111330;
+    --bs-dark-rgb: 17, 19, 48;
+
+    font-family: var(--font-primary);
+    color: var(--text);
+    background-color: #f6f3f0;
+
+    h1,
+    .h1,
+    h2,
+    .h2,
+    h3,
+    .h3,
+    h4,
+    .h4,
+    h5,
+    .h5,
+    h6,
+    .h6 {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 600;
+        color: var(--heading);
+        letter-spacing: -0.02em;
+    }
+
+    p,
+    li,
+    .sub-title {
+        font-family: var(--font-primary);
+    }
+
+    p {
+        color: var(--text);
+    }
+
+    .sub-title {
+        color: var(--primary);
+    }
+
+    a:not(.btn) {
+        color: var(--heading);
+
+        &:hover,
+        &:focus {
+            color: var(--primary);
+        }
+    }
+
+    /* Outrank `a:not(.btn)` (0,2,2) so rail + footer icons stay white on dark areas */
+    .hero-section .social-icons a {
+        color: var(--white);
+
+        &:hover,
+        &:focus,
+        &:focus-visible {
+            color: var(--white);
+        }
+    }
+
+    .footer-widget-wrapper .footer-mid-item .social-icon a {
+        color: var(--white);
+
+        &:hover,
+        &:focus,
+        &:focus-visible {
+            color: var(--white);
+        }
+    }
+
+    /* Was Montez script; Star Fish uses Bricolage for display */
+    .ff-montez {
+        font-family: "Bricolage Grotesque", sans-serif !important;
+        font-weight: 600;
+        font-style: normal;
+        letter-spacing: -0.02em;
+    }
+
+    /* Hero accent line used --primary */
+    .hero-content h3 {
+        color: var(--primary);
+    }
+
+    /* Social rail: match accent */
+    .hero-section .social-icons {
+
+        &::before,
+        &::after {
+            background: linear-gradient(90deg, rgba(70, 204, 211, 0) 0%, var(--primary) 100%);
+        }
+    }
+
+    /* Hero → About: room for cloud strip + soft blend into white section */
+    .hero-section {
+        padding-bottom: clamp(230px, 30vw, 380px);
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: clamp(110px, 20vw, 240px);
+            pointer-events: none;
+            z-index: 1;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(246, 243, 240, 0.25) 35%,
+                rgba(255, 255, 255, 0.88) 100%
+            );
+        }
+    }
+
+    .hero-section .container {
+        position: relative;
+        z-index: 5;
+    }
+
+    .hero-section .cloud-img {
+        height: clamp(380px, 56vw, 600px);
+        bottom: clamp(-108px, -14vw, -60px);
+        background-position: center bottom;
+        background-size: cover;
+    }
+
+    /* Section bands: white like default Tourly (body stays warm gray) */
+    .about-company-section,
+    .featured-destination,
+    .trip-section {
+        background-color: var(--white);
+    }
+
+    /* Breathing room after the 3 highlight cards, before reef + diver */
+    .featured-destination > .divider:last-of-type {
+        height: clamp(48px, 7vw, 96px);
+    }
+
+    .about-company-section {
+        padding-top: clamp(40px, 6vw, 88px);
+    }
+
+    /* Tighten space after reef strip: default .divider here is 60–124px tall */
+    .trip-section > .divider:first-of-type {
+        height: clamp(36px, 5vw, 64px);
+    }
+
+}
+
+body.helaly-premium *::selection {
+    color: var(--heading);
+    background-color: rgba(70, 204, 211, 0.35);
+}
+
+/* Navbar floats over hero / breadcrumb (transparent); header lives inside #smooth-content so it scrolls away */
+body.helaly-premium #smooth-content {
+    position: relative;
+}
+
+body.helaly-premium .header-area.style-three {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: transparent;
+
+    /* Even, consistent gaps between the five text nav links only; Book A Trip + hamburger stay end-aligned (default collapse + header-navigation margin) */
+    .navbar-nav {
+        @media (min-width: 1200px) {
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+            column-gap: 1.75rem !important;
+        }
+
+        @media (min-width: 1400px) {
+            column-gap: 2.25rem !important;
+        }
+    }
+}
+
+/* Sticky header: replace hardcoded #161920 icons with theme heading */
+body.helaly-premium .header-area.style-three.sticky-on .header-navigation {
+    .header-search-btn .btn svg path {
+        stroke: var(--heading);
+    }
+
+    .offcanvas-icon svg path {
+        fill: var(--heading);
+    }
+}

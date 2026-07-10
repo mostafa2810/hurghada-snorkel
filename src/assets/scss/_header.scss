@@ -156,10 +156,10 @@
 .header-area {
    background-color: transparent;
    transition: var(--transition);
-   position: fixed;
+   position: relative;
    width: 100%;
-   top: 0;
-   left: 0;
+   top: auto;
+   left: auto;
    z-index: 1000;
 
    @media #{rs.$bp-xl} {
@@ -614,17 +614,20 @@
    }
 
    &.style-three {
-      top: 28px;
+      top: auto;
       box-shadow: none;
+      padding-top: 0.75rem;
+      padding-bottom: 0.5rem;
       padding-left: 2%;
       padding-right: 2%;
 
-      &::after {
-         display: none;
+      @media (max-width: 1199.98px) {
+         padding-top: 0.35rem;
+         padding-bottom: 0.3rem;
       }
 
-      &.mobile-menu-open {
-         background-color: transparent;
+      &::after {
+         display: none;
       }
 
       .navbar {
@@ -637,17 +640,60 @@
          border: 1px solid rgba(255, 255, 255, 0.22);
          box-shadow: none;
 
+         @media (max-width: 1199.98px) {
+            padding-top: 0.3rem;
+            padding-bottom: 0.3rem;
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+            border-radius: 0.65rem;
+            align-items: center;
+         }
+
          @media #{rs.$bp-xl} {
             height: 100px;
             padding-left: 30px;
             padding-right: 30px;
             border-radius: 5rem;
          }
+
+         > .d-flex.align-items-center {
+            @media (max-width: 1199.98px) {
+               gap: 0.3rem;
+            }
+         }
+      }
+
+      .navbar-brand {
+         @media (max-width: 1199.98px) {
+            margin-right: 0.35rem;
+            flex-shrink: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+
+            img {
+               max-height: 34px;
+               width: auto;
+               height: auto;
+               display: block;
+            }
+         }
       }
 
       .navbar-toggler {
          color: var(--white);
          border-color: rgba(255, 255, 255, 0.35);
+
+         @media (max-width: 1199.98px) {
+            width: 2rem;
+            height: 2rem;
+            font-size: 1.1rem;
+            border-radius: 0.45rem;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+         }
       }
 
       .header-navigation {

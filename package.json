@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "generate-tours": "node scripts/generate-tour-pages.mjs",
-    "prebuild": "node scripts/generate-tour-pages.mjs",
+    "generate-tours": "node src/scripts/generate-tour-pages.mjs",
+    "prebuild": "node src/scripts/generate-tour-pages.mjs && node src/scripts/generate-index-i18n.mjs && node src/scripts/generate-static-pages-i18n.mjs && node src/scripts/generate-seo-files.mjs && node scripts/webp-optimize.mjs",
+    "optimize-images": "node scripts/webp-optimize.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -14,8 +15,10 @@
   "license": "",
   "devDependencies": {
     "autoprefixer": "^10.4.17",
+    "cheerio": "^1.2.0",
     "postcss": "^8.4.35",
     "sass": "^1.89.2",
+    "sharp": "^0.34.5",
     "vite": "^5.2.10"
   },
   "dependencies": {
@@ -27,6 +30,7 @@
     "imagesloaded": "^5.0.0",
     "isotope-layout": "^3.0.6",
     "jarallax": "^2.2.1",
+    "jquery": "^3.7.1",
     "marquee3000": "^1.1.1",
     "nice-select2": "^2.3.1",
     "nouislider": "^15.8.1",

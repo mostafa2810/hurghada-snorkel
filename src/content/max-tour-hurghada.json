@@ -44,7 +44,7 @@
   },
   "trips": [
     {
-      "title": "Dolphin, Diving & Snorkeling Full Day Trip",
+      "title": "Dolphin & Snorkeling Full Day Trip",
       "location": "Hurghada, Red Sea",
       "duration": "Full day",
       "price_note": "From €40 / adult · €20 / child (seasonal offers)",
@@ -81,7 +81,7 @@
     { "name": "Magawish Island", "price": "€35+" }
   ],
   "trip_dropdown_options": [
-    "Dolphin, Diving & Snorkeling (full day)",
+    "Dolphin & Snorkeling (full day)",
     "Magawish Island (full day)",
     "Private Glass Boat Trip",
     "Speedboat Trip",

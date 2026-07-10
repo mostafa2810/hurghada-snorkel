@@ -1,0 +1,35 @@
+/* -----------------------------------------------------------------------------
+   RTL / Arabic: Latin-tuned letter-spacing and display fonts break connecting
+   scripts. Pair with home-premium-motion.js (no char-level SplitText on RTL).
+   ----------------------------------------------------------------------------- */
+
+html[dir="rtl"] {
+  font-family: "Noto Sans Arabic", "Manrope", system-ui, sans-serif;
+
+  body.helaly-premium {
+    font-family: "Noto Sans Arabic", "Manrope", sans-serif;
+  }
+
+  /* Keep original visual style, only cancel Latin-tuned tracking for Arabic. */
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3,
+  h4,
+  .h4,
+  h5,
+  .h5,
+  h6,
+  .h6,
+  .ff-montez,
+  .hero-content h1,
+  .hero-content h2,
+  .hero-content h3,
+  .motion-title,
+  .motion-title .split-line,
+  .motion-title .split-line * {
+    letter-spacing: normal !important;
+  }
+}

@@ -9,6 +9,7 @@
       color: var(--primary);
    }
 
+   h1,
    h2 {
       font-size: clamp(28px, 5vw, 80px);
       font-weight: 600;
@@ -185,6 +186,8 @@
 .hero-section {
    position: relative;
    z-index: 1;
+   overflow-x: hidden;
+   overflow-x: clip;
    padding-top: 170px;
    padding-bottom: 150px;
 

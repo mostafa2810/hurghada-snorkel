@@ -7,6 +7,15 @@
     z-index: 1;
     overflow: hidden;
 
+    /* Deep link from nav (index.html#popular-trips) — offset sticky header */
+    &#popular-trips {
+        scroll-margin-top: 100px;
+
+        @media (max-width: 991.98px) {
+            scroll-margin-top: 84px;
+        }
+    }
+
     .trolley-img {
         position: absolute;
         top: 50%;

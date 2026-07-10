@@ -50,18 +50,7 @@ window.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    if (header) {
-        function stickyNavigation() {
-            if (window.pageYOffset > 10) {
-                header.classList.add('sticky-on');
-            } else {
-                header.classList.remove('sticky-on');
-            }
-        }
-
-        window.addEventListener('load', stickyNavigation);
-        window.addEventListener('scroll', stickyNavigation);
-    }
+    /* Sticky/fixed header on scroll disabled — navbar scrolls with the page. */
 
     // 1.2.0 Mobile Dropdown Menu
 

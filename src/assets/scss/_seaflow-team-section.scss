@@ -1,0 +1,353 @@
+/* Seaflow-style team strip — scoped under .seaflow-team-block */
+
+.seaflow-team-block {
+    --sf-team-theme: rgb(15, 185, 177);
+    --sf-team-header: rgb(10, 37, 64);
+    --theme: var(--sf-team-theme);
+
+    background-color: var(--white);
+    overflow-x: clip;
+
+    .team-section.section-padding.fix {
+        overflow: visible;
+        padding-top: 120px;
+        padding-bottom: 120px;
+
+        @media (max-width: 1199.98px) {
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+
+        @media (max-width: 991.98px) {
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        @media (max-width: 575.98px) {
+            padding-top: 64px;
+            padding-bottom: 64px;
+        }
+    }
+
+    .container {
+        overflow: visible;
+    }
+
+    .section-title-area {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        z-index: 9;
+        gap: 24px;
+        border-bottom: 1px solid rgba(10, 37, 64, 0.2);
+        padding-bottom: 40px;
+        margin-bottom: 40px;
+
+        @media (max-width: 991.98px) {
+            flex-wrap: wrap;
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 767.98px) {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            margin-bottom: 0;
+
+            .sub-title {
+                font-size: 16px;
+                font-weight: 600;
+                color: var(--primary);
+                display: inline-block;
+                line-height: 1;
+                margin-bottom: 16px;
+                text-transform: capitalize;
+            }
+
+            h2 {
+                text-transform: capitalize;
+                margin: 0;
+                color: var(--heading);
+                font-weight: 700;
+                font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+                line-height: 1.2;
+            }
+        }
+    }
+
+    /* Override global `a { color: var(--heading) }` — label must stay white on dark pill */
+    a.theme-btn,
+    a.theme-btn:visited {
+        color: #fff;
+    }
+
+    .theme-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        overflow: hidden;
+        padding: 10px 28px;
+        background-color: transparent;
+        color: #fff;
+        font-size: 15px;
+        line-height: 40px;
+        font-weight: 700;
+        border-radius: 100px;
+        text-transform: capitalize;
+        text-decoration: none;
+        transition: color 0.3s linear;
+        z-index: 2;
+        flex-shrink: 0;
+
+        .txt {
+            position: relative;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            color: #fff;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: scaleX(1);
+            background-color: var(--sf-team-theme);
+            transition: transform 0.8s ease;
+            z-index: 0;
+            border-radius: 100px;
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -10px;
+            bottom: 0;
+            right: 100%;
+            background: var(--sf-team-header);
+            transform: translateX(-100%);
+            transition:
+                transform 0.8s ease,
+                left 0.8s ease,
+                right 0.8s ease;
+            z-index: 1;
+            border-radius: 100px;
+        }
+
+        &.style-2::after {
+            background-color: var(--sf-team-header);
+        }
+
+        &.style-2::before {
+            background: var(--sf-team-theme);
+        }
+
+        &:hover,
+        &:focus,
+        &:focus-visible {
+            color: #fff;
+
+            &::after {
+                transform: scaleX(0);
+                transition-duration: 1.5s;
+            }
+
+            &::before {
+                left: 0;
+                right: 0;
+                transform: translateX(0);
+            }
+        }
+    }
+
+    .team-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-inline: 8px;
+
+        @media (min-width: 1400px) {
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            gap: 0;
+            padding-inline: 0;
+        }
+    }
+
+    .team-wrapper .team-card-item {
+        transition: all 0.4s ease-in-out;
+    }
+
+    .team-wrapper .team-card-item.style-2 {
+        margin-left: 0;
+
+        @media (min-width: 1400px) {
+            margin-left: -132px;
+        }
+
+        @media (min-width: 1400px) and (max-width: 1599.98px) {
+            margin-left: -102px;
+        }
+    }
+
+    .team-wrapper .team-card-item .team-image {
+        position: relative;
+        overflow: hidden;
+        z-index: 9;
+        border-radius: 1000px;
+        transition: all 0.4s ease-in-out;
+        width: clamp(154px, 44vw, 268px);
+        aspect-ratio: 1;
+    }
+
+    .team-wrapper .team-card-item .team-image::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        content: '';
+        background: rgba(15, 185, 177, 0.8);
+        border-radius: 1000px;
+        border: 10px solid #fff;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease-in-out;
+        box-sizing: border-box;
+        pointer-events: none;
+    }
+
+    .team-wrapper .team-card-item .team-image .team-content {
+        position: absolute;
+        bottom: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: max-content;
+        max-width: calc(100% - 16px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease-in-out;
+    }
+
+    .team-wrapper .team-card-item .team-image .team-content h3 {
+        margin: 0;
+        font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.125rem);
+    }
+
+    .team-wrapper .team-card-item .team-image .team-content h3 a {
+        display: inline !important;
+        background-image: linear-gradient(transparent calc(100% - 2px), var(--white) 5px);
+        background-repeat: no-repeat;
+        background-size: 0% 100%;
+        background-position: left top;
+        transition: background-size 0.5s ease;
+        color: var(--white);
+        text-decoration: none;
+    }
+
+    .team-wrapper .team-card-item .team-image .team-content h3 a:hover {
+        background-size: 100% 100%;
+    }
+
+    .team-wrapper .team-card-item .team-image .team-content span {
+        color: var(--white);
+        font-size: 13px;
+        text-transform: capitalize;
+        font-weight: 700;
+    }
+
+    .team-wrapper .team-card-item .team-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 1000px;
+        border: 10px solid var(--white);
+        display: block;
+        vertical-align: middle;
+    }
+
+    .team-wrapper .team-card-item .team-image .social-icon {
+        display: grid;
+        gap: 8px;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: -36px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease-in-out;
+    }
+
+    .team-wrapper .team-card-item .team-image .social-icon a {
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        text-align: center;
+        border-radius: 100px;
+        background-color: var(--white);
+        color: rgb(110, 231, 231);
+        display: inline-block;
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+    .team-wrapper .team-card-item .team-image .social-icon a.style-2 {
+        margin-left: -22px;
+    }
+
+    .team-wrapper .team-card-item .team-image .social-icon a:hover {
+        background-color: var(--sf-team-theme);
+        color: var(--white);
+    }
+
+    .team-wrapper .team-card-item:hover .team-image {
+        z-index: 12;
+    }
+
+    .team-wrapper .team-card-item:hover .team-image::before {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .team-wrapper .team-card-item:hover .team-image .team-content {
+        bottom: 24px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .team-wrapper .team-card-item:hover .team-image .social-icon {
+        opacity: 1;
+        visibility: visible;
+        left: 12px;
+    }
+
+    @media (min-width: 1400px) {
+        .team-wrapper .team-card-item:hover .team-image .social-icon {
+            left: 40px;
+        }
+
+        .team-wrapper .team-card-item:hover .team-image .team-content {
+            bottom: 30px;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .team-wrapper .team-card-item .team-image .social-icon {
+            left: -28px;
+        }
+
+        .team-wrapper .team-card-item:hover .team-image .social-icon {
+            left: 8px;
+        }
+    }
+}

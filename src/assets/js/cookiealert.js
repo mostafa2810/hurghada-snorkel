@@ -18,7 +18,7 @@ window.addEventListener("DOMContentLoaded", function () {
             date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
             expires = "; expires=" + date.toUTCString();
         }
-        document.cookie = name + "=" + value + expires + "; path=/";
+        document.cookie = name + "=" + value + expires + "; path=/; SameSite=Lax";
     }
 
     if (cookieAlert) {
@@ -28,9 +28,14 @@ window.addEventListener("DOMContentLoaded", function () {
             cookieAlert.classList.remove("show");
         }
 
-        acceptButton ? document.addEventListener("click", function () {
-            setCookie("acceptCookies", "true", 365);
-            cookieAlert.classList.remove("show");
-        }) : null;
+        if (acceptButton) {
+            acceptButton.addEventListener("click", function () {
+                setCookie("acceptCookies", "true", 365);
+                cookieAlert.classList.remove("show");
+                if (typeof window.tourlyLoadMarketingTags === "function") {
+                    window.tourlyLoadMarketingTags();
+                }
+            });
+        }
     }
 });

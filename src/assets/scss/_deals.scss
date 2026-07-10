@@ -109,6 +109,8 @@
     flex: 0 0 100%;
     width: 100%;
     padding-left: 1.5rem;
+    overflow-x: hidden;
+    overflow-x: clip;
 
     @media #{rs.$bp-md} {
         flex: 0 0 calc(100% - 340px);
