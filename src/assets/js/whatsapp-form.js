@@ -4,7 +4,7 @@
  */
 import { recalcSidebarBookingForm } from './tour-booking-sidebar.js';
 
-const WHATSAPP_E164 = '201096052986';
+const WHATSAPP_E164 = '201122262721';
 
 function labelFor(el) {
   if (el.name) return el.name.replace(/_/g, ' ').replace(/-/g, ' ');
