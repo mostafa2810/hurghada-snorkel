@@ -218,7 +218,7 @@ export const TOURS = {
     inlineImages: [tripPhoto('home-photo-03-boat.jpg'), tripPhoto('home-photo-04-underwater.jpg')],
     cardBadge: 'Private',
     cardPriceMain: '€350',
-    cardPriceWas: '',
+    cardPriceWas: '€370',
     duration: 'Half-day slot',
     listBlurb: 'Glass views, snorkeling & island time',
     /* Long-form copy aligned with maxtourhurghada.com private glass boat trip (text only). */
@@ -358,7 +358,7 @@ export const TOURS = {
     reviewLabel: '(custom outing)',
     adultEur: 350,
     childEur: null,
-    priceCta: '€350',
+    priceCta: '€350 / person',
     gallery: [
       tripPhoto('speedboattrip.png'),
         // tripPhoto('home-photo-01-dolphins.jpg'),
@@ -371,7 +371,7 @@ export const TOURS = {
     inlineImages: [tripPhoto('home-photo-03-boat.jpg'), tripPhoto('home-photo-05-coastline.jpg')],
     cardBadge: 'Private',
     cardPriceMain: '€350',
-    cardPriceWas: '',
+    cardPriceWas: '€370',
     duration: '4 hours',
     listBlurb: 'Your itinerary · reefs, islands & dolphins',
     /* Long-form copy aligned with maxtourhurghada.com customizable private speedboat (text only). */
