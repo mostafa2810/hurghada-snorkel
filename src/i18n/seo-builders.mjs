@@ -7,8 +7,8 @@ export const ORG_NAME = 'hurghada snorkeling';
 
 export const SOCIAL_SAME_AS = [
   'https://www.facebook.com/maxtourhurghada',
-  'https://www.instagram.com/maxtourhurghada',
-  'https://www.tiktok.com/@maxtourhurghada',
+  'https://www.instagram.com/hurghada_snorkel?utm_source=qr&igsh=M29ycDc1dDZzbWNm',
+  'https://www.tiktok.com/@hurghada.snorkel',
 ];
 
 const OG_LOCALE = {
