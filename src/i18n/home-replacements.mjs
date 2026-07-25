@@ -789,8 +789,8 @@ const HOME_BADGES_EN = {
   badgeEasy: 'Easy',
   badgeDesert: 'Desert',
   badgeSky: 'Sky',
-  priceCustom: 'Custom',
-  priceQuote: 'quote',
+  priceCustom: '€350',
+  priceQuote: '',
 };
 
 const HOME_BADGES = {
@@ -803,8 +803,8 @@ const HOME_BADGES = {
     badgeEasy: 'Einfach',
     badgeDesert: 'Wüste',
     badgeSky: 'Sky',
-    priceCustom: 'Individuell',
-    priceQuote: 'Angebot',
+    priceCustom: '€350',
+    priceQuote: '',
   },
   ro: {
     badgeSale: 'Ofertă',
@@ -815,8 +815,8 @@ const HOME_BADGES = {
     badgeEasy: 'Ușor',
     badgeDesert: 'Deșert',
     badgeSky: 'Cer',
-    priceCustom: 'Personalizat',
-    priceQuote: 'ofertă',
+    priceCustom: '€350',
+    priceQuote: '',
   },
   pl: {
     badgeSale: 'Promocja',
@@ -827,8 +827,8 @@ const HOME_BADGES = {
     badgeEasy: 'Łatwy',
     badgeDesert: 'Pustynia',
     badgeSky: 'Niebo',
-    priceCustom: 'Wycena',
-    priceQuote: 'indyw.',
+    priceCustom: '€350',
+    priceQuote: '',
   },
   ru: {
     badgeSale: 'Акция',
@@ -839,8 +839,8 @@ const HOME_BADGES = {
     badgeEasy: 'Легко',
     badgeDesert: 'Пустыня',
     badgeSky: 'Небо',
-    priceCustom: 'Индив.',
-    priceQuote: 'расчёт',
+    priceCustom: '€350',
+    priceQuote: '',
   },
   es: {
     badgeSale: 'Oferta',
@@ -851,8 +851,8 @@ const HOME_BADGES = {
     badgeEasy: 'Fácil',
     badgeDesert: 'Desierto',
     badgeSky: 'Cielo',
-    priceCustom: 'A medida',
-    priceQuote: 'presupuesto',
+    priceCustom: '€350',
+    priceQuote: '',
   },
 };
 
